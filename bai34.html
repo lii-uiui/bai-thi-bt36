@@ -1,0 +1,417 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài tập 34 - Danh sách sản phẩm</title>
+
+    <style>
+        :root {
+            --bg-gradient: linear-gradient(135deg, #EEF6F3, #FBF8F3);
+            --header-bg: linear-gradient(135deg, #1B4332, #2D6A4F);
+            --bg-card: #FFFFFF;
+            --text-primary: #1E2923;
+            --accent-emerald: #2D6A4F;
+            --accent-coral: #D95D39;
+            --badge-bg: #E6F2EC;
+            --border-subtle: #DCE6E0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+        }
+
+        body {
+            background: var(--bg-gradient);
+            min-height: 100vh;
+            color: var(--text-primary);
+            line-height: 1.5;
+            padding-bottom: 50px;
+        }
+
+        .hero-header {
+            background: var(--header-bg);
+            color: white;
+            padding: 48px 20px 64px;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(27,67,50,.15);
+        }
+
+        .hero-header h1 {
+            font-size: 30px;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            font-size: 15px;
+            color: #D8F3DC;
+        }
+
+        .container {
+            max-width: 1060px;
+            margin: auto;
+            padding: 0 20px;
+        }
+
+        .search-box {
+            display: flex;
+            justify-content: center;
+            margin: -26px 0 36px;
+        }
+
+        #searchInput {
+            width: 100%;
+            max-width: 520px;
+            padding: 15px 24px;
+            font-size: 15px;
+            color: var(--text-primary);
+            background: white;
+            border: 2px solid transparent;
+            border-radius: 30px;
+            outline: none;
+            box-shadow: 0 8px 24px rgba(27,67,50,.12);
+            transition: .25s;
+        }
+
+        #searchInput:focus {
+            border-color: var(--accent-coral);
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(
+                auto-fill, minmax(270px, 1fr)
+            );
+            gap: 26px;
+        }
+
+        .product-card {
+            background: white;
+            border: 1px solid var(--border-subtle);
+            border-radius: 14px;
+            padding: 16px;
+            box-shadow: 0 6px 18px rgba(30,41,35,.05);
+            display: flex;
+            flex-direction: column;
+            transition: .25s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--accent-emerald);
+            box-shadow: 0 14px 28px rgba(45,106,79,.14);
+        }
+
+        .img-wrapper {
+            width: 100%;
+            height: 195px;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 14px;
+            background: #E8EFEA;
+        }
+
+        .img-wrapper a {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            transition: transform .35s;
+        }
+
+        .product-card:hover img {
+            transform: scale(1.05);
+        }
+
+        .product-tag {
+            align-self: flex-start;
+            background: var(--badge-bg);
+            color: var(--accent-emerald);
+            font-size: 12px;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 20px;
+            margin-bottom: 8px;
+        }
+
+        .product-name {
+            font-size: 17px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .product-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-top: 10px;
+            margin-top: auto;
+            border-top: 1px dashed var(--border-subtle);
+        }
+
+        .product-price {
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--accent-coral);
+        }
+
+        .status-dot {
+            font-size: 12px;
+            color: var(--accent-emerald);
+        }
+
+        .image-link {
+            display: inline-block;
+            font-size: 12px;
+            color: var(--accent-emerald);
+            margin-top: 8px;
+            text-decoration: underline;
+        }
+
+        .error-message {
+            display: none;
+            text-align: center;
+            color: #B84221;
+            background: #FDF0EC;
+            border: 1px solid #F5C6B8;
+            padding: 18px;
+            border-radius: 12px;
+            margin: 20px auto;
+        }
+
+        @media(max-width: 600px) {
+            .hero-header h1 {
+                font-size: 24px;
+            }
+
+            .product-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="hero-header">
+    <h1>Bộ Sưu Tập Công Nghệ</h1>
+    <p class="subtitle">
+        Khám phá và tìm kiếm thiết bị công nghệ
+    </p>
+</header>
+
+<div class="container">
+
+    <div class="search-box">
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="Tìm iPhone, MacBook, Sony..."
+            aria-label="Tìm kiếm sản phẩm"
+        >
+    </div>
+
+    <div id="productList" class="product-grid"></div>
+
+    <p id="errorMessage" class="error-message">
+        Không tìm thấy sản phẩm phù hợp!
+    </p>
+
+</div>
+
+<script>
+    // Danh sách sản phẩm với hình ảnh thực tế
+    const products = [
+        {
+            id: 1,
+            tag: "Điện thoại",
+            name: "iPhone 15 Pro Max Titan",
+            price: "29.990.000đ",
+            image: "https://images.unsplash.com/photo-1695048133142-1a20484d2569?w=700",
+            link: "https://www.apple.com/iphone/"
+        },
+        {
+            id: 2,
+            tag: "Điện thoại",
+            name: "Samsung Galaxy S24 Ultra",
+            price: "27.490.000đ",
+            image: "https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=700",
+            link: "https://www.samsung.com/vn/smartphones/"
+        },
+        {
+            id: 3,
+            tag: "Laptop",
+            name: "MacBook Air M3 13 inch",
+            price: "26.990.000đ",
+            image: "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=700",
+            link: "https://www.apple.com/macbook-air/"
+        },
+        {
+            id: 4,
+            tag: "Âm thanh",
+            name: "Tai nghe Sony WH-1000XM5",
+            price: "6.490.000đ",
+            image: "https://images.unsplash.com/photo-1546435770-a3e426bf472b?w=700",
+            link: "https://www.sony.com.vn/headphones"
+        },
+        {
+            id: 5,
+            tag: "Đồng hồ",
+            name: "Apple Watch Series 9",
+            price: "9.890.000đ",
+            image: "https://images.unsplash.com/photo-1434493789847-2f02dc6ca35d?w=700",
+            link: "https://www.apple.com/watch/"
+        },
+        {
+            id: 6,
+            tag: "Phụ kiện",
+            name: "Bàn phím cơ Keychron K2 Pro",
+            price: "1.850.000đ",
+            image: "https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=700",
+            link: "https://www.keychron.com/"
+        }
+    ];
+
+    const productListEl =
+        document.getElementById("productList");
+
+    const searchInputEl =
+        document.getElementById("searchInput");
+
+    const errorMessageEl =
+        document.getElementById("errorMessage");
+
+
+    // Hiển thị danh sách sản phẩm
+    function renderProducts(list) {
+
+        productListEl.innerHTML = "";
+
+        if (list.length === 0) {
+            errorMessageEl.style.display = "block";
+            return;
+        }
+
+        errorMessageEl.style.display = "none";
+
+        const fragment = document.createDocumentFragment();
+
+        list.forEach(product => {
+
+            const card = document.createElement("div");
+            card.className = "product-card";
+
+            // Hình ảnh
+            const imgWrapper = document.createElement("div");
+            imgWrapper.className = "img-wrapper";
+
+            const imageLink = document.createElement("a");
+            imageLink.href = product.image;
+            imageLink.target = "_blank";
+            imageLink.rel = "noopener noreferrer";
+            imageLink.title = "Xem hình ảnh gốc";
+
+            const img = document.createElement("img");
+            img.src = product.image;
+            img.alt = product.name;
+            img.loading = "lazy";
+
+            // Ảnh dự phòng khi ảnh chính bị lỗi
+            img.onerror = function() {
+                this.onerror = null;
+                this.src = "https://placehold.co/600x400?text=Product+Image";
+            };
+
+            imageLink.appendChild(img);
+            imgWrapper.appendChild(imageLink);
+
+            // Danh mục
+            const tag = document.createElement("span");
+            tag.className = "product-tag";
+            tag.textContent = product.tag;
+
+            // Tên sản phẩm
+            const name = document.createElement("div");
+            name.className = "product-name";
+            name.textContent = product.name;
+
+            // Link sản phẩm
+            const link = document.createElement("a");
+            link.className = "image-link";
+            link.href = product.link;
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+            link.textContent = "Xem sản phẩm ↗";
+
+            // Footer
+            const footer = document.createElement("div");
+            footer.className = "product-footer";
+
+            const price = document.createElement("div");
+            price.className = "product-price";
+            price.textContent = product.price;
+
+            const status = document.createElement("span");
+            status.className = "status-dot";
+            status.textContent = "● Sẵn hàng";
+
+            footer.appendChild(price);
+            footer.appendChild(status);
+
+            card.appendChild(imgWrapper);
+            card.appendChild(tag);
+            card.appendChild(name);
+            card.appendChild(link);
+            card.appendChild(footer);
+
+            fragment.appendChild(card);
+        });
+
+        productListEl.appendChild(fragment);
+    }
+
+
+    // Tìm kiếm theo tên và danh mục
+    let debounceTimer;
+
+    searchInputEl.addEventListener("input", function() {
+
+        clearTimeout(debounceTimer);
+
+        debounceTimer = setTimeout(() => {
+
+            const keyword = searchInputEl.value
+                .trim()
+                .toLowerCase();
+
+            const filteredProducts = products.filter(product => {
+
+                return (
+                    product.name.toLowerCase().includes(keyword) ||
+                    product.tag.toLowerCase().includes(keyword)
+                );
+
+            });
+
+            renderProducts(filteredProducts);
+
+        }, 250);
+    });
+
+
+    // Hiển thị sản phẩm khi mở trang
+    renderProducts(products);
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,477 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bài tập 35 - Form đăng ký</title>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+    background: linear-gradient(
+        135deg,
+        #DFF4FF 0%,
+        #B9E7FF 50%,
+        #EAF8FF 100%
+    );
+}
+
+.container {
+    width: 100%;
+    max-width: 440px;
+    background: #FFFFFF;
+    padding: 38px 35px;
+    border-radius: 24px;
+    box-shadow: 0 20px 60px rgba(30, 136, 200, 0.16);
+    border: 1px solid #E2F3FC;
+    animation: appear 0.7s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.logo {
+    width: 65px;
+    height: 65px;
+    margin: 0 auto 15px;
+    border-radius: 20px;
+    background: linear-gradient(135deg, #38BDF8, #0284C7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-size: 30px;
+    box-shadow: 0 8px 18px rgba(2, 132, 199, 0.25);
+}
+
+h1 {
+    text-align: center;
+    color: #075985;
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #7B9BAD;
+    font-size: 14px;
+    margin-bottom: 28px;
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: #28566E;
+    margin-bottom: 8px;
+}
+
+.input-box {
+    position: relative;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"] {
+    width: 100%;
+    padding: 14px 15px;
+    border: 1.5px solid #D6EDF8;
+    border-radius: 11px;
+    font-size: 14px;
+    outline: none;
+    transition: 0.3s;
+    background: #F5FBFF;
+    color: #164E63;
+}
+
+input:focus {
+    border-color: #38BDF8;
+    background: white;
+    box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.13);
+}
+
+input::placeholder {
+    color: #A6C4D4;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: none;
+    cursor: pointer;
+    color: #0284C7;
+    font-size: 13px;
+}
+
+.password-hint {
+    color: #91AAB8;
+    font-size: 11px;
+    margin-top: 7px;
+    line-height: 1.5;
+}
+
+.terms {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    margin: 22px 0;
+    font-size: 13px;
+    color: #527487;
+    line-height: 1.5;
+}
+
+.terms input {
+    margin-top: 3px;
+    accent-color: #0EA5E9;
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+}
+
+button[type="submit"] {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 12px;
+    color: white;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    background: linear-gradient(135deg, #38BDF8, #0284C7);
+    box-shadow: 0 8px 20px rgba(2, 132, 199, 0.25);
+    transition: 0.3s;
+}
+
+button[type="submit"]:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 25px rgba(2, 132, 199, 0.35);
+}
+
+button[type="submit"]:active {
+    transform: scale(0.98);
+}
+
+.message {
+    display: none;
+    padding: 13px;
+    margin-top: 18px;
+    border-radius: 10px;
+    font-size: 13px;
+    text-align: center;
+    line-height: 1.5;
+}
+
+.success {
+    display: block;
+    background: #E0F7EE;
+    color: #16845B;
+    border: 1px solid #B6EBD5;
+}
+
+.error {
+    display: block;
+    background: #FFF0F0;
+    color: #D43B3B;
+    border: 1px solid #FFD0D0;
+}
+
+.footer {
+    text-align: center;
+    margin-top: 25px;
+    color: #A0BBC9;
+    font-size: 12px;
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 15px;
+    }
+
+    .container {
+        padding: 30px 22px;
+    }
+
+    h1 {
+        font-size: 24px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="logo">✦</div>
+
+    <h1>Tạo tài khoản</h1>
+
+    <p class="subtitle">
+        Điền thông tin để tham gia cùng chúng tôi!
+    </p>
+
+    <form id="registerForm">
+
+        <!-- Họ tên -->
+        <div class="form-group">
+            <label for="name">Họ và tên</label>
+            <input
+                type="text"
+                id="name"
+                placeholder="Nhập họ và tên của bạn"
+                required
+            >
+        </div>
+
+        <!-- Email -->
+        <div class="form-group">
+            <label for="email">Địa chỉ Email</label>
+            <input
+                type="email"
+                id="email"
+                placeholder="example@gmail.com"
+                required
+            >
+        </div>
+
+        <!-- Mật khẩu -->
+        <div class="form-group">
+            <label for="password">Mật khẩu</label>
+
+            <div class="input-box">
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Nhập mật khẩu"
+                    required
+                >
+
+                <button
+                    type="button"
+                    class="toggle-password"
+                    id="togglePassword"
+                >
+                    Hiện
+                </button>
+            </div>
+
+            <p class="password-hint">
+                Mật khẩu phải có ít nhất 8 ký tự,
+                gồm chữ hoa, chữ thường và số.
+            </p>
+        </div>
+
+        <!-- Xác nhận điều khoản -->
+        <div class="terms">
+            <input
+                type="checkbox"
+                id="agree"
+            >
+
+            <label for="agree">
+                Tôi đã đọc và đồng ý với
+                <strong>Điều khoản sử dụng</strong>
+                và chính sách bảo mật.
+            </label>
+        </div>
+
+        <!-- Nút đăng ký -->
+        <button type="submit">
+            ĐĂNG KÝ NGAY →
+        </button>
+
+    </form>
+
+    <!-- Thông báo -->
+    <div id="message" class="message"></div>
+
+    <div class="footer">
+        © 2026 CreateAccount. All rights reserved.
+        <br>
+        An toàn • Nhanh chóng • Tiện lợi
+    </div>
+
+</div>
+
+<script>
+
+// Lấy các phần tử HTML
+const form = document.getElementById("registerForm");
+const nameInput = document.getElementById("name");
+const emailInput = document.getElementById("email");
+const passwordInput = document.getElementById("password");
+const agreeInput = document.getElementById("agree");
+const message = document.getElementById("message");
+const togglePassword = document.getElementById("togglePassword");
+
+
+// Chức năng hiện / ẩn mật khẩu
+togglePassword.addEventListener("click", function() {
+
+    if (passwordInput.type === "password") {
+        passwordInput.type = "text";
+        togglePassword.textContent = "Ẩn";
+    } else {
+        passwordInput.type = "password";
+        togglePassword.textContent = "Hiện";
+    }
+
+});
+
+
+// Kiểm tra dữ liệu khi nhấn đăng ký
+form.addEventListener("submit", function(event) {
+
+    // Ngăn form tải lại trang
+    event.preventDefault();
+
+    // Lấy dữ liệu từ input
+    const name = nameInput.value.trim();
+    const email = emailInput.value.trim();
+    const password = passwordInput.value;
+
+    // Xóa thông báo cũ
+    message.className = "message";
+    message.textContent = "";
+
+    // Kiểm tra họ tên
+    if (name.length < 2) {
+        showMessage("Vui lòng nhập họ tên hợp lệ!", "error");
+        nameInput.focus();
+        return;
+    }
+
+    // Kiểm tra email
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (!emailRegex.test(email)) {
+        showMessage("Email không hợp lệ! Vui lòng kiểm tra lại.", "error");
+        emailInput.focus();
+        return;
+    }
+
+    // Kiểm tra mật khẩu
+    const passwordRegex =
+        /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$/;
+
+    if (!passwordRegex.test(password)) {
+        showMessage(
+            "Mật khẩu cần ít nhất 8 ký tự, có chữ hoa, chữ thường và số!",
+            "error"
+        );
+        passwordInput.focus();
+        return;
+    }
+
+    // Kiểm tra checkbox
+    if (!agreeInput.checked) {
+        showMessage(
+            "Bạn cần đồng ý với điều khoản sử dụng!",
+            "error"
+        );
+        return;
+    }
+
+    // Tạo đối tượng người dùng
+    const user = {
+        id: Date.now(),
+        name: name,
+        email: email,
+        agreed: true,
+        registeredAt: new Date().toLocaleString("vi-VN")
+    };
+
+    try {
+
+        // Lấy danh sách người dùng đã lưu
+        let users = JSON.parse(
+            localStorage.getItem("registeredUsers") || "[]"
+        );
+
+        // Kiểm tra email đã tồn tại
+        const emailExists = users.some(
+            item => item.email.toLowerCase() === email.toLowerCase()
+        );
+
+        if (emailExists) {
+            showMessage(
+                "Email này đã được đăng ký trước đó!",
+                "error"
+            );
+            return;
+        }
+
+        // Lưu người dùng vào LocalStorage
+        users.push(user);
+
+        localStorage.setItem(
+            "registeredUsers",
+            JSON.stringify(users)
+        );
+
+        // Hiển thị thành công
+        showMessage(
+            "🎉 Đăng ký thành công! Chào mừng " + name + "!",
+            "success"
+        );
+
+        // Xóa form
+        form.reset();
+
+        // Đặt lại nút hiện mật khẩu
+        passwordInput.type = "password";
+        togglePassword.textContent = "Hiện";
+
+    } catch (error) {
+
+        showMessage(
+            "Không thể lưu dữ liệu. Vui lòng kiểm tra trình duyệt!",
+            "error"
+        );
+
+    }
+
+});
+
+
+// Hàm hiển thị thông báo
+function showMessage(text, type) {
+
+    message.textContent = text;
+    message.className = "message " + type;
+
+}
+
+</script>
+
+</body>
+</html>

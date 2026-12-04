@@ -1,0 +1,575 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sky Timer - Countdown</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Nunito', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+    background: linear-gradient(
+        135deg,
+        #8EDBFF,
+        #B8E9FF,
+        #D7F4FF,
+        #A5DFFF
+    );
+}
+
+/* HÌNH TRANG TRÍ NỀN */
+.background-art {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+}
+
+.sun {
+    position: absolute;
+    top: 8%;
+    right: 12%;
+    font-size: 85px;
+    animation: float 4s ease-in-out infinite;
+}
+
+.clock {
+    position: absolute;
+    font-size: 65px;
+    opacity: 0.85;
+    filter: drop-shadow(0 5px 5px rgba(50,140,190,0.15));
+    animation: float 4s ease-in-out infinite;
+}
+
+.clock1 {
+    top: 15%;
+    left: 8%;
+}
+
+.clock2 {
+    bottom: 15%;
+    right: 8%;
+    font-size: 85px;
+    animation-delay: 1s;
+}
+
+.clock3 {
+    top: 65%;
+    left: 12%;
+    font-size: 55px;
+    animation-delay: 2s;
+}
+
+.clock4 {
+    top: 35%;
+    right: 10%;
+    font-size: 60px;
+    animation-delay: 0.5s;
+}
+
+.clock5 {
+    bottom: 12%;
+    left: 35%;
+    font-size: 50px;
+    animation-delay: 1.5s;
+}
+
+.star {
+    position: absolute;
+    color: white;
+    font-size: 35px;
+    animation: sparkle 2s infinite;
+}
+
+.star1 {
+    top: 30%;
+    left: 18%;
+}
+
+.star2 {
+    top: 20%;
+    right: 25%;
+    animation-delay: 0.5s;
+}
+
+.star3 {
+    bottom: 25%;
+    right: 20%;
+    animation-delay: 1s;
+}
+
+.bubble {
+    position: absolute;
+    border: 3px solid rgba(255,255,255,0.5);
+    border-radius: 50%;
+}
+
+.bubble1 {
+    width: 65px;
+    height: 65px;
+    top: 65%;
+    left: 25%;
+}
+
+.bubble2 {
+    width: 35px;
+    height: 35px;
+    top: 40%;
+    right: 15%;
+}
+
+/* KHUNG ĐỒNG HỒ */
+.container {
+    position: relative;
+    z-index: 1;
+    background: rgba(255,255,255,0.85);
+    backdrop-filter: blur(15px);
+    width: 90%;
+    max-width: 480px;
+    padding: 40px 30px;
+    border-radius: 30px;
+    text-align: center;
+    border: 3px solid rgba(255,255,255,0.9);
+    box-shadow:
+        0 20px 50px rgba(55,145,200,0.2),
+        0 5px 15px rgba(255,255,255,0.5);
+}
+
+.icon {
+    font-size: 50px;
+    margin-bottom: 5px;
+    animation: float 3s infinite;
+}
+
+h1 {
+    font-size: 36px;
+    font-weight: 900;
+    color: #299DD5;
+    letter-spacing: 1px;
+}
+
+.subtitle {
+    color: #70B7D9;
+    font-size: 15px;
+    font-weight: 700;
+    margin: 5px 0 30px;
+}
+
+/* ĐỒNG HỒ */
+.timer-box {
+    background: linear-gradient(
+        145deg,
+        #DFF5FF,
+        #B7E8FF
+    );
+    border-radius: 25px;
+    padding: 25px 10px;
+    border: 2px solid white;
+    box-shadow: inset 0 3px 15px rgba(255,255,255,0.7);
+}
+
+.timer-label {
+    color: #5BAED5;
+    font-size: 13px;
+    font-weight: 900;
+    letter-spacing: 3px;
+    margin-bottom: 5px;
+}
+
+#timer {
+    font-size: 78px;
+    font-weight: 900;
+    color: #2196D2;
+    font-variant-numeric: tabular-nums;
+    text-shadow: 2px 4px 0 rgba(255,255,255,0.7);
+}
+
+.timer-decoration {
+    color: #62BCE8;
+    font-size: 20px;
+    letter-spacing: 10px;
+}
+
+#message {
+    color: #4F9FC5;
+    font-size: 15px;
+    font-weight: 800;
+    margin: 25px 0;
+}
+
+/* NÚT BẤM */
+.buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+button {
+    border: none;
+    padding: 13px 18px;
+    border-radius: 15px;
+    cursor: pointer;
+    font-family: 'Nunito', sans-serif;
+    font-size: 14px;
+    font-weight: 900;
+    color: white;
+    transition: 0.3s;
+    box-shadow: 0 5px 12px rgba(0,0,0,0.12);
+}
+
+button:hover {
+    transform: translateY(-4px);
+    filter: brightness(1.08);
+}
+
+button:active {
+    transform: scale(0.95);
+}
+
+#startBtn {
+    background: linear-gradient(135deg, #37C9A5, #22B98E);
+}
+
+#pauseBtn {
+    background: linear-gradient(135deg, #FFBE69, #FFA94D);
+}
+
+#resetBtn {
+    background: linear-gradient(135deg, #54B9F1, #3198DE);
+}
+
+.footer {
+    margin-top: 30px;
+    color: #79BBD9;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+/* CẢNH BÁO DƯỚI 1 PHÚT */
+.timer-box.warning {
+    background: linear-gradient(135deg, #FFE3D5, #FFD0C2);
+}
+
+.warning #timer {
+    color: #F07856;
+    animation: blink 0.8s infinite;
+}
+
+.warning .timer-label {
+    color: #E88A6C;
+}
+
+/* MODAL */
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(34,112,155,0.4);
+    backdrop-filter: blur(6px);
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+}
+
+.modal-content {
+    background: white;
+    padding: 40px 30px;
+    border-radius: 28px;
+    text-align: center;
+    width: 85%;
+    max-width: 350px;
+    border: 3px solid #C7EEFF;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+    animation: appear 0.4s ease;
+}
+
+.modal-icon {
+    font-size: 60px;
+    margin-bottom: 10px;
+}
+
+.modal-content h2 {
+    color: #299DD5;
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.modal-content p {
+    color: #72AFCB;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+#closeBtn {
+    background: linear-gradient(135deg, #54B9F1, #3198DE);
+    margin-top: 15px;
+    padding: 12px 35px;
+}
+
+/* ANIMATION */
+@keyframes blink {
+    50% {
+        opacity: 0.35;
+    }
+}
+
+@keyframes appear {
+    from {
+        transform: scale(0.7);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-15px);
+    }
+}
+
+@keyframes sparkle {
+    0%, 100% {
+        opacity: 0.5;
+        transform: scale(0.8);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.2);
+    }
+}
+
+/* RESPONSIVE */
+@media (max-width: 480px) {
+    .container {
+        padding: 30px 18px;
+    }
+
+    h1 {
+        font-size: 30px;
+    }
+
+    #timer {
+        font-size: 60px;
+    }
+
+    button {
+        padding: 11px 13px;
+        font-size: 12px;
+    }
+
+    .sun {
+        font-size: 55px;
+    }
+
+    .clock {
+        font-size: 40px;
+    }
+
+    .clock2 {
+        font-size: 55px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- TRANG TRÍ -->
+<div class="background-art">
+    <div class="sun">☀️</div>
+
+    <div class="clock clock1">⏰</div>
+    <div class="clock clock2">🕒</div>
+    <div class="clock clock3">⏱️</div>
+    <div class="clock clock4">⌚</div>
+    <div class="clock clock5">🕰️</div>
+
+    <div class="star star1">✦</div>
+    <div class="star star2">✧</div>
+    <div class="star star3">✦</div>
+
+    <div class="bubble bubble1"></div>
+    <div class="bubble bubble2"></div>
+</div>
+
+<!-- GIAO DIỆN CHÍNH -->
+<div class="container">
+
+    <div class="icon">⏳</div>
+
+    <h1>Sky Timer</h1>
+    <p class="subtitle">Make every second count! ☁️</p>
+
+    <div class="timer-box" id="timerBox">
+        <p class="timer-label">TIME REMAINING</p>
+        <div id="timer">10:00</div>
+        <div class="timer-decoration">✦ ✧ ✦</div>
+    </div>
+
+    <p id="message">🌈 Hãy bắt đầu đếm ngược!</p>
+
+    <div class="buttons">
+        <button id="startBtn">▶ Bắt đầu</button>
+        <button id="pauseBtn">Ⅱ Tạm dừng</button>
+        <button id="resetBtn">↻ Làm lại</button>
+    </div>
+
+    <div class="footer">
+        ☁️ Enjoy your time ☁️
+    </div>
+
+</div>
+
+<!-- MODAL HẾT GIỜ -->
+<div class="modal" id="modal">
+    <div class="modal-content">
+        <div class="modal-icon">🎉</div>
+        <h2>Time's Up!</h2>
+        <p>Thời gian đã kết thúc rồi!</p>
+        <p>✨ Bạn đã hoàn thành! ✨</p>
+        <button id="closeBtn">Đóng</button>
+    </div>
+</div>
+
+<script>
+// KHỞI TẠO THỜI GIAN 10 PHÚT
+const TOTAL_TIME = 10 * 60;
+
+let remainingTime = TOTAL_TIME;
+let endTime = null;
+let timerInterval = null;
+let isRunning = false;
+
+// LẤY CÁC PHẦN TỬ HTML
+const timer = document.getElementById("timer");
+const timerBox = document.getElementById("timerBox");
+const message = document.getElementById("message");
+
+const startBtn = document.getElementById("startBtn");
+const pauseBtn = document.getElementById("pauseBtn");
+const resetBtn = document.getElementById("resetBtn");
+
+const modal = document.getElementById("modal");
+const closeBtn = document.getElementById("closeBtn");
+
+// HIỂN THỊ THỜI GIAN MM:SS
+function updateDisplay() {
+    const minutes = Math.floor(remainingTime / 60);
+    const seconds = remainingTime % 60;
+
+    timer.textContent =
+        String(minutes).padStart(2, "0") + ":" +
+        String(seconds).padStart(2, "0");
+
+    // CẢNH BÁO KHI DƯỚI 1 PHÚT
+    if (remainingTime < 60) {
+        timerBox.classList.add("warning");
+    } else {
+        timerBox.classList.remove("warning");
+    }
+}
+
+// BẮT ĐẦU ĐẾM NGƯỢC
+function startTimer() {
+    if (isRunning || remainingTime <= 0) return;
+
+    isRunning = true;
+
+    endTime = Date.now() + remainingTime * 1000;
+
+    message.textContent = "⏳ Đồng hồ đang đếm ngược...";
+
+    timerInterval = setInterval(() => {
+
+        remainingTime = Math.max(
+            0,
+            Math.ceil((endTime - Date.now()) / 1000)
+        );
+
+        updateDisplay();
+
+        if (remainingTime <= 0) {
+            clearInterval(timerInterval);
+            timerInterval = null;
+            isRunning = false;
+
+            message.textContent = "🎉 Đã hoàn thành!";
+            modal.style.display = "flex";
+        }
+
+    }, 250);
+}
+
+// TẠM DỪNG
+function pauseTimer() {
+    if (!isRunning) return;
+
+    clearInterval(timerInterval);
+    timerInterval = null;
+    isRunning = false;
+
+    remainingTime = Math.max(
+        0,
+        Math.ceil((endTime - Date.now()) / 1000)
+    );
+
+    updateDisplay();
+    message.textContent = "⏸ Đồng hồ đã tạm dừng.";
+}
+
+// ĐẶT LẠI
+function resetTimer() {
+    clearInterval(timerInterval);
+
+    timerInterval = null;
+    remainingTime = TOTAL_TIME;
+    isRunning = false;
+    endTime = null;
+
+    modal.style.display = "none";
+
+    updateDisplay();
+    message.textContent = "🌈 Hãy bắt đầu đếm ngược!";
+}
+
+// ĐÓNG MODAL
+function closeModal() {
+    modal.style.display = "none";
+}
+
+// GẮN SỰ KIỆN
+startBtn.addEventListener("click", startTimer);
+pauseBtn.addEventListener("click", pauseTimer);
+resetBtn.addEventListener("click", resetTimer);
+closeBtn.addEventListener("click", closeModal);
+
+// HIỂN THỊ BAN ĐẦU
+updateDisplay();
+
+</script>
+
+</body>
+</html>
